@@ -97,6 +97,14 @@ class TransE(Model):
         # that we use as a baseline for our work.
         return (head_embeddings + rel_embeddings - tail_embeddings).norm(p=1, dim=1)
 
+    def knowledge_transfer(self,
+                            head_embeddings: torch.Tensor,
+                            rel_embeddings: torch.Tensor) -> torch.Tensor:
+        """
+        First stage: Compute head + rel (vector addition)
+        """
+        return head_embeddings + rel_embeddings
+
     def all_scores(self, samples: np.array):
         """
             For each of the passed samples, compute scores for all possible tail entities.

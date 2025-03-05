@@ -101,6 +101,14 @@ class DistMult(Model):
 
         return torch.sum((head_embeddings * rel_embeddings * tail_embeddings), 1, keepdim=True)
 
+    def knowledge_transfer(self,
+                            head_embeddings: torch.Tensor,
+                            rel_embeddings: torch.Tensor) -> torch.Tensor:
+        """
+        First stage: Compute head * rel (element-wise product)
+        """
+        return head_embeddings * rel_embeddings
+
     def all_scores(self, samples: np.array):
         """
             For each of the passed samples, compute scores for all possible tail entities.

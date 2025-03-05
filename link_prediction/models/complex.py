@@ -133,6 +133,23 @@ class ComplEx(Model):
             1, keepdim=True
         )
 
+    def knowledge_transfer(self,
+                            head_embeddings: torch.Tensor,
+                            rel_embeddings: torch.Tensor) -> torch.Tensor:
+        """
+        First stage: Compute (head_real * rel_real - head_imag * rel_imag, 
+                            head_real * rel_imag + head_imag * rel_real)
+        Returns concatenated real and imaginary parts.
+        """
+        real_dim = self.real_dimension
+        head_real, head_imag = head_embeddings[:, :real_dim], head_embeddings[:, real_dim:]
+        rel_real, rel_imag = rel_embeddings[:, :real_dim], rel_embeddings[:, real_dim:]
+        
+        # Complex multiplication: (a + bi) * (c + di) = (ac - bd) + (ad + bc)i
+        real_part = head_real * rel_real - head_imag * rel_imag
+        imag_part = head_real * rel_imag + head_imag * rel_real
+        return torch.cat([real_part, imag_part], dim=1)
+
     def all_scores(self, samples: np.array) -> np.array:
         """
             For each of the passed samples, compute scores for all possible tail entities.

@@ -18,14 +18,14 @@ for model in ['complex', 'conve', 'transe']:
         folder = f'{model}_{dataset}'
         folders.append(folder)
         
-rx = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
-rx_h = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
-rx_t = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
+rx = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
+rx_h = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
+rx_t = pd.DataFrame(0, columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
 fx = pd.DataFrame(columns=folders)
 gx = pd.DataFrame(columns=folders)
-DHit1 = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
-DHit1_h = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
-DHit1_t = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie'])
+DHit1 = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
+DHit1_h = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
+DHit1_t = pd.DataFrame(columns=folders, index=['criage', 'DP', 'k1', 'kelpie', 'kex1', 'kex'])
 best_count = pd.DataFrame(0, columns=folders, index=['eXpath()1', 'data_poisoning', 'k1', 'KGEAttack'])
 
 def setting2path(folder, setting):
@@ -91,7 +91,7 @@ def loadAverageData(folder, setting):
 
 
 def process(folder):
-    for setting in ['criage', 'DP', 'k1', 'KGEAttack', 'kelpie', \
+    for setting in ['criage', 'DP', 'k1', 'KGEAttack', 'kelpie', 'kex1', 'kex', \
                     'eXpath(011)1', 'eXpath(101)1', 'eXpath(110)1', 'eXpath(100)1', 'eXpath(001)1', 'eXpath(000)1', \
                     'eXpath(011)4', 'eXpath(101)4', 'eXpath(110)4', 'eXpath(100)4', 'eXpath(001)4', 'eXpath(000)4', \
                     'eXpath()1', 'eXpath(h)1', 'eXpath(t)1', 'eXpath1', \

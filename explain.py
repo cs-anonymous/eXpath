@@ -12,7 +12,7 @@ sys.path.append(
     os.path.realpath(os.path.join(os.path.abspath(__file__), os.path.pardir, os.path.pardir, os.path.pardir)))
 
 import yaml
-from scripts.dataset import ALL_DATASET_NAMES, Dataset
+from dataset import ALL_DATASET_NAMES, Dataset
 from scripts.kelpie import Kelpie
 from scripts.eXpath import eXpath
 from scripts.data_poisoning import DataPoisoning

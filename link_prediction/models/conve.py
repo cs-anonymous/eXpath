@@ -144,6 +144,34 @@ class ConvE(Model):
         output_scores = torch.diagonal(scores)
 
         return output_scores
+    
+    def knowledge_transfer(self,
+                            head_embeddings: torch.Tensor,
+                            rel_embeddings: torch.Tensor) -> torch.Tensor:
+        """
+        First stage: Process head and rel embeddings through convolutional layers.
+        Returns flattened feature maps.
+        
+        功能定位不同: score_embeddings 是完整的预测流程，包含正则化层（如 BatchNorm、Dropout）以增强泛化能力。
+        knowledge_transfer 仅需提取未修饰的中间特征，用于后续消息传递。保留原始特征更有利于解释生成。
+        
+        解释需求: 解释框架需反映模型的原始信息流动，BatchNorm 和 Dropout 会引入随机扰动，破坏特征的可解释性。
+        例如，Dropout 在训练时随机丢弃神经元，但在解释阶段需固定特征以避免噪声。
+        """
+        # Reshape embeddings to 2D
+        head_2d = head_embeddings.view(-1, 1, self.embedding_width, self.embedding_height)
+        rel_2d = rel_embeddings.view(-1, 1, self.embedding_width, self.embedding_height)
+        
+        # Concatenate along channel dimension
+        stacked = torch.cat([head_2d, rel_2d], dim=2)
+
+        feature_map = self.convolutional_layer(stacked)
+        feature_map = torch.relu(feature_map)
+        feature_map = feature_map.view(feature_map.shape[0], -1)
+
+        x = self.hidden_layer(feature_map)
+        x = torch.relu(x)
+        return x
 
 
     def criage_first_step(self, samples: np.array):

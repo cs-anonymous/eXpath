@@ -14,7 +14,7 @@ sys.path.append(
 
 import yaml
 from link_prediction.evaluation.evaluation import Evaluator
-from scripts.dataset import ALL_DATASET_NAMES, Dataset, MANY_TO_ONE, ONE_TO_ONE
+from dataset import ALL_DATASET_NAMES, Dataset, MANY_TO_ONE, ONE_TO_ONE
 from link_prediction.models.complex import ComplEx
 from link_prediction.models.conve import ConvE
 from link_prediction.models.transe import TransE
@@ -73,7 +73,7 @@ parser.add_argument('--metric', type=str, default='GA')
 parser.add_argument('--topN', type=int, default=4)
 parser.add_argument('--filter', type=str, choices=FILTER_CHOICES, default='none')
 parser.add_argument('--regularizer_weight', type=float, default=0.0, help="Regularizer weight")
-parser.add_argument('--ablation', type=str, default='1111', help="Ablation study: CP, Uc, Ud, EXP")
+parser.add_argument('--ablation', type=str, default='111', help="Ablation study: CP, Uc, Ud")
 
 
 args = parser.parse_args()
@@ -96,11 +96,11 @@ print(f"Loading dataset {args.dataset}...")
 dataset = Dataset(name=args.dataset, separator="\t", load=True)
 
 # Read explanations from the output file
-ablation_suffix = '_' + args.ablation if  args.ablation != '1111' else ''
+ablation_suffix = '_' + args.ablation if  args.ablation != '111' else ''
 map_path = f'out/{args.model}_{args.dataset}/extractedFactsMap{ablation_suffix}.json'
-if args.metric in ['kelpie', 'criage', 'data_poisoning', 'k1', 'KGEAttack']:
-    dirname = os.path.join('results', 'necessary', args.metric, 
-                           args.dataset.lower().replace('3-10', '').replace('-', ''), args.model.lower())
+if args.metric in ['kelpie', 'criage', 'data_poisoning', 'k1', 'KGEAttack', 'kex1', 'kex']:
+    dataset_name = args.dataset.lower().replace('3-10', '').replace('-', '')
+    dirname = os.path.join('results', 'necessary', args.metric, dataset_name, args.model.lower())
     if args.metric == 'kelpie':
         dirname = os.path.join(dirname, f"threshold_5")
     if not os.path.exists(f"{dirname}/output.txt"):
@@ -334,7 +334,7 @@ print({
 suffix = ''
 if args.filter != 'none':
     suffix += args.filter[0]
-if args.ablation != '1111':
+if args.ablation != '111':
     suffix += args.ablation
 if args.metric == 'eXpath':
     suffix = '(' + suffix + ')'

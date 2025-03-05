@@ -6,15 +6,15 @@ run() {
     output_dir="out/${model}_${dataset}"
     mkdir -p "$output_dir"
 
-    # baseline
-    for metric in kelpie criage data_poisoning k1 KGEAttack; do
+    # baseline: kelpie criage data_poisoning k1 KGEAttack
+    for metric in kex1 kex; do
         echo "Processing Baseline ${model} ${dataset} ${metric}"
         CUDA_VISIBLE_DEVICES=${device} python3 verify.py --dataset "$dataset" --model "$model" --metric "$metric" > "${output_dir}/verify_${metric}.log"
     done
 }
 
 
-max_jobs=2
+max_jobs=1
 current_jobs=0
 
 runWrap() {
