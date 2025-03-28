@@ -13,7 +13,7 @@
 
 ### eXpath Structure: 
 
-![pipelineV6](https://n.ye-sun.com/gallery/2024/202501031615962.png)
+![pipelineV7](https://n.ye-sun.com/gallery/2024/202503281641482.png)
 
 The eXpath framework consists of a three-stage process designed to generate path-based explanations for Knowledge Graph Link Prediction (KGLP) tasks. Below is a detailed overview of each component in the framework.
 
@@ -61,3 +61,9 @@ In our experiments, we evaluate three distinct models: **ComplEx**, **ConvE**, a
 To ensure reproducibility, we have made the trained models available through [FigShare](https://figshare.com/articles/software/models_and_experiment_results/28129862). After downloading the `stored_models.tar.gz` and `out.tar.gz` files, users can extract them to obtain the `stored_models` and `out` directories, respectively.
 
 The explanation generation results are stored in the `out` folder, while the models can be accessed in the `stored_models` folder.
+
+### Future Work
+
+![prototype](https://n.ye-sun.com/gallery/2024/202503281640122.png)
+
+Future work will focus on developing interactive visualization tools to enhance the accessibility and interpretability of eXpath’s path-based explanations. These tools will allow users to explore critical paths and ontological rules supporting each prediction, providing a more intuitive understanding of the underlying reasoning. Building on this, we plan to conduct a user study involving domain experts and data scientists to evaluate the clarity, relevance, and actionability of the explanations. This study will quantify the alignment of path-based explanations with human reasoning and assess their effectiveness in improving trust and transparency in KG predictions.
