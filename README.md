@@ -62,8 +62,31 @@ To ensure reproducibility, we have made the trained models available through [Fi
 
 The explanation generation results are stored in the `out` folder, while the models can be accessed in the `stored_models` folder.
 
+For our models and datasets we use hyperparameters defined in `config.yaml`. Notice that we reduced the number of epochs for four settings to avoid an impractically long experimental duration (which would have required several months). This underfitting led to some degradation in LP metrics for these settings but does not affect the fairness of the explanations since the adversarial LP explanation experiments maintain identical training parameters before and after removing facts.
+
+### Paper Experiments Results (Paper Tables 2 and 3)
+
+All the results reported in our paper can be replicated by running **End-to-end Experiments**:
+
+```shell
+# run verification on baseline method after their expanations are generated
+# baseline method: kelpie criage data_poisoning k1 KGEAttack kex1 kex
+./run_baseline.sh
+# run verification on eXpath method
+./run_main_experiments.sh
+# calculate δH@1 and δMRR based on output details
+python calculate_metric.py
+```
+
+![image-20250328165220786](https://n.ye-sun.com/gallery/2024/202503281652540.png)
+
+![image-20250328165233920](https://n.ye-sun.com/gallery/2024/202503281652862.png)
+
+
+
 ### Future Work
 
 ![prototype](https://n.ye-sun.com/gallery/2024/202503281640122.png)
 
-Future work will focus on developing interactive visualization tools to enhance the accessibility and interpretability of eXpath’s path-based explanations. These tools will allow users to explore critical paths and ontological rules supporting each prediction, providing a more intuitive understanding of the underlying reasoning. Building on this, we plan to conduct a user study involving domain experts and data scientists to evaluate the clarity, relevance, and actionability of the explanations. This study will quantify the alignment of path-based explanations with human reasoning and assess their effectiveness in improving trust and transparency in KG predictions.
+Future work will focus on developing interactive visualization tools to enhance the accessibility and interpretability of eXpath's path-based explanations. These tools will allow users to explore critical paths and ontological rules supporting each prediction, providing a more intuitive understanding of the underlying reasoning. Building on this, we plan to conduct a user study involving domain experts and data scientists to evaluate the clarity, relevance, and actionability of the explanations. This study will quantify the alignment of path-based explanations with human reasoning and assess their effectiveness in improving trust and transparency in KG predictions.
+
