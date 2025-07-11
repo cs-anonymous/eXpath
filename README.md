@@ -1,15 +1,15 @@
-# eXpath: Explaining Knowledge Graph Link Prediction with Ontological Closed Path Rules
+# [eXpath: Explaining Knowledge Graph Link Prediction with Ontological Closed Path Rules](http://arxiv.org/abs/2412.04846)
 
 ![Example](https://n.ye-sun.com/gallery/2024/202501031829503.png)
 
-**eXpath** is a novel framework designed to enhance the interpretability of Link Prediction (LP) models in Knowledge Graphs (KG). While existing methods have successfully addressed LP in KGs, they often fall short in terms of providing semantically meaningful and human-interpretable explanations. eXpath tackles this issue by introducing path-based explanations that incorporate ontological closed path rules. This approach not only improves the efficiency and effectiveness of LP interpretation but also enables a more semantically rich understanding of the predicted links. More details can be found in the [arXiv paper](http://arxiv.org/abs/2412.04846).
-
-### Key Features:
-
+**eXpath** is a novel framework designed to enhance the interpretability of Link Prediction (LP) models in Knowledge Graphs (KG). While existing methods have successfully addressed LP in KGs, they often fall short in terms of providing semantically meaningful and human-interpretable explanations. eXpath tackles this issue by introducing path-based explanations that incorporate ontological closed path rules. This approach not only improves the efficiency and effectiveness of LP interpretation but also enables a more semantically rich understanding of the predicted links. The primary contributions include:
 - **Path-based Explanations**: Unlike traditional methods that focus on single-hop explanations, eXpath detects multi-hop paths within KGs, providing causal and context-based relationships. For instance, in material KGs, eXpath can explain synthesized materials in a particular solvent by detecting relevant paths that capture deeper relationships between entities.
 - **Ontological Closed Path Rules**: eXpath integrates ontology theory to strengthen the semantics of path-based explanations. By leveraging closed path and property transition rules, eXpath ensures that the explanations are both semantically consistent and computationally efficient.
-- **Enhanced Explanation Quality**: Extensive experiments across benchmark datasets show that eXpath improves the quality of LP explanations by approximately 20%, while also reducing the explanation time by 61.4% compared to existing methods.
-- **Case Studies**: Case studies demonstrate how eXpath provides more meaningful explanations for real-world scenarios, such as material synthesis in a KG, highlighting its ability to uncover complex relationships that traditional methods fail to capture.
+- **Evaluation**: Extensive experiments across benchmark datasets show that eXpath improves the quality of LP explanations by approximately 20%, while also reducing the explanation time by 61.4% compared to existing methods. Case studies demonstrate how eXpath provides more meaningful explanations for real-world scenarios.
+
+
+
+Review and response can be found in the [wiki page](https://github.com/cs-anonymous/eXpath/wiki/Response).
 
 ### eXpath Structure: 
 
@@ -78,11 +78,7 @@ All the results reported in our paper can be replicated by running **End-to-end 
 python calculate_metric.py
 ```
 
-![image-20250328165220786](https://n.ye-sun.com/gallery/2024/202503281652540.png)
-
-![image-20250328165233920](https://n.ye-sun.com/gallery/2024/202503281652862.png)
-
-
+<img width="1502" height="1439" alt="image" src="https://github.com/user-attachments/assets/b35aa311-7c90-4056-8476-bafa1f4617be" />
 
 ### Future Work
 
